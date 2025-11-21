@@ -1,0 +1,149 @@
+{% extends "photo/base.html" %}
+{% load static %}
+
+{% block title %}Servicios | PhotoAgency{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hero */
+    .hero {
+      height: 60vh;
+      background-image: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .hero h2 {
+      background-color: rgba(0,0,0,0.5);
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      color: #ddd;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Servicios */
+    .services {
+      max-width: 1200px;
+      margin: 50px auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 0 20px;
+    }
+    @media(min-width: 768px) {
+      .services {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .card {
+      background-color: white;
+      padding: 30px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+    }
+    .card img {
+      width: 64px;
+      margin-bottom: 15px;
+    }
+    .card h3 {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .card p {
+      color: #555;
+    }
+
+    /* CTA */
+    .cta {
+      background-color: #111827;
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+      margin-top: 40px;
+    }
+    .cta a {
+      display: inline-block;
+      background-color: #2563eb;
+      color: #9ca3af;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+    .cta a:hover {
+      background-color: #1d4ed8;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+    <div>
+      <h2>Nuestros Servicios</h2>
+      <p>Soluciones profesionales para tus proyectos fotográficos.</p>
+    </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="services">
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/2920/2920244.png" alt="Retratos">
+      <h3>Retratos Profesionales</h3>
+      <p>Sesiones individuales, familiares y corporativas con iluminación de estudio y edición profesional.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/1160/1160358.png" alt="Producto">
+      <h3>Fotografía de Producto</h3>
+      <p>Ideal para tiendas online, catálogos y publicidad. Fondo blanco, lifestyle y fotos creativas.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/565/565547.png" alt="Eventos">
+      <h3>Cobertura de Eventos</h3>
+      <p>Bodas, XV años, conciertos, eventos empresariales y sesiones urbanas.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/744/744465.png" alt="Edición">
+      <h3>Edición Avanzada</h3>
+      <p>Retoque de piel, color grading cinematográfico, efectos y manipulación digital.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/1077/1077114.png" alt="Urbanas">
+      <h3>Sesiones Urbanas</h3>
+      <p>Fotografía moderna en exteriores, ideal para redes sociales y branding personal.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/1047/1047711.png" alt="Motos">
+      <h3>Fotografía de Motocicletas</h3>
+      <p>Especialistas en tomas dinámicas, estáticas y rolling shots de motos.</p>
+    </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="cta">
+    <h3>¿Quieres cotizar un servicio?</h3>
+    <a href="{% url 'contacto' %}">Contáctanos</a>
+</section>
+
+{% endblock %}

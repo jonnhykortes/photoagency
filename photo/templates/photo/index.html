@@ -1,0 +1,200 @@
+{% extends "photo/base.html" %}
+{% load static %}
+
+{% block title %}Inicio | PhotoAgency{% endblock %}
+
+{% block extra_css %}
+<style>
+  .hero {
+      height: 100vh;
+      background-image: url("{% static 'photo/img/portada.jpg' %}");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+  }
+
+  .overlay {
+      background-color: rgba(0,0,0,0.5);
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 0 20px;
+  }
+
+  .hero h2 {
+      color: white;
+      font-size: 40px;
+      font-weight: 800;
+      margin-bottom: 15px;
+  }
+
+  .hero p {
+      color: #e5e7eb;
+      max-width: 600px;
+      margin-bottom: 20px;
+  }
+
+  .hero a.btn {
+      background-color: #2563eb;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+  }
+
+  .hero a.btn:hover {
+      background-color: #1d4ed8;
+  }
+
+  .intro {
+      max-width: 900px;
+      margin: 50px auto;
+      text-align: center;
+      padding: 0 20px;
+  }
+
+  .intro h3 {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 15px;
+  }
+
+  .intro p {
+      color: #555;
+  }
+
+  .services {
+      background-color: #ebf8ff;
+      padding: 60px 20px;
+  }
+
+  .services-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+  }
+
+  @media(min-width: 768px) {
+      .services-container {
+          grid-template-columns: repeat(3, 1fr);
+      }
+  }
+
+  .service-card {
+      text-align: center;
+      padding: 20px;
+  }
+
+  .service-card img {
+      width: 64px;
+      margin-bottom: 15px;
+  }
+
+  .service-card h4 {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 8px;
+  }
+
+  .service-card p {
+      color: #555;
+      font-size: 14px;
+  }
+
+  .cta {
+      background-color: #111827;
+      color: #e5e7eb;
+      text-align: center;
+      padding: 60px 20px;
+  }
+
+  .cta h3 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 15px;
+  }
+
+  .cta p {
+      color: #9ca3af;
+      margin-bottom: 25px;
+  }
+
+  .cta a.btn {
+      background-color: #2563eb;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+  }
+
+  .cta a.btn:hover {
+      background-color: #1d4ed8;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+  <div class="overlay">
+    <h2>Capturamos la esencia de cada momento</h2>
+    <p>Fotografía profesional en estudio, eventos y sesiones urbanas.</p>
+    <a href="{% if user.is_authenticated %}{% url 'crear_sesion' %}{% else %}{% url 'login' %}{% endif %}" class="btn">
+      {% if user.is_authenticated %}Agendar Ahora{% else %}Iniciar Sesión{% endif %}
+    </a>
+  </div>
+</section>
+
+<!-- Intro -->
+<section class="intro">
+  <h3>Bienvenido a PhotoAgency</h3>
+  <p>
+    Somos una agencia de fotógrafos apasionados por contar historias visuales.
+    Nos especializamos en retratos, fotografía de producto, sesiones urbanas y fotografía de motocicletas.
+  </p>
+</section>
+
+<!-- Servicios -->
+<section class="services">
+  <div class="services-container">
+    <div class="service-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/2920/2920244.png" alt="Fotografía Profesional">
+      <h4>Fotografía Profesional</h4>
+      <p>Calidad y detalle en cada toma. Usamos equipos de última generación.</p>
+    </div>
+
+    <div class="service-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/1077/1077012.png" alt="Edición Creativa">
+      <h4>Edición Creativa</h4>
+      <p>Postproducción profesional para lograr un acabado visual impecable.</p>
+    </div>
+
+    <div class="service-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/565/565547.png" alt="Eventos y Sesiones">
+      <h4>Eventos y Sesiones</h4>
+      <p>Documentamos bodas, eventos y sesiones personales con estilo y emoción.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h3>¿Listo para tu próxima sesión?</h3>
+  <p>Agenda una cita con nuestro equipo y transforma tus ideas en imágenes inolvidables.</p>
+  <a href="{% if user.is_authenticated %}{% url 'crear_sesion' %}{% else %}{% url 'login' %}{% endif %}" class="btn">
+    {% if user.is_authenticated %}Agendar Ahora{% else %}Iniciar Sesión{% endif %}
+  </a>
+</section>
+
+{% endblock %}

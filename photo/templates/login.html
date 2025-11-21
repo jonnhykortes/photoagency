@@ -1,0 +1,59 @@
+{% extends "photo/base.html" %}
+{% load static %}
+
+{% block title %}Iniciar Sesión{% endblock %}
+
+{% block content %}
+<div style="max-width: 350px; margin: 80px auto; font-family: Arial, sans-serif;">
+    <div style="background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2);">
+        <h2 style="text-align:center; margin-bottom: 20px;">Iniciar Sesión</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p style="color:red; text-align:center; margin-bottom:10px;">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <div style="margin-bottom: 15px; position: relative;">
+                <input type="text" name="username" placeholder="Usuario" required
+                       style="width:100%; padding:8px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+            </div>
+
+            <div style="margin-bottom: 15px; position: relative;">
+                <input type="password" id="password" name="password" placeholder="Contraseña" required
+                       style="width:100%; padding:8px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+                <button type="button" onclick="togglePassword()" 
+                        style="position:absolute; right:10px; top:50%; transform:translateY(-50%); 
+                               background:none; border:none; cursor:pointer; color:#007BFF; font-weight:bold; font-size:0.85rem;">
+                    Mostrar
+                </button>
+            </div>
+
+            <button type="submit" 
+                    style="width:100%; padding:10px; border:none; background-color:#007BFF; color:white; border-radius:5px; cursor:pointer;">
+                Entrar
+            </button>
+        </form>
+
+        <div style="text-align:center; margin-top:15px;">
+            <a href="{% url 'registro' %}" style="text-decoration:none; color:#007BFF;">¿No tienes cuenta? Regístrate</a>
+        </div>
+    </div>
+</div>
+
+<script>
+function togglePassword() {
+    const passInput = document.getElementById('password');
+    const btn = passInput.nextElementSibling;
+    if (passInput.type === 'password') {
+        passInput.type = 'text';
+        btn.textContent = 'Ocultar';
+    } else {
+        passInput.type = 'password';
+        btn.textContent = 'Mostrar';
+    }
+}
+</script>
+{% endblock %}

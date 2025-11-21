@@ -1,0 +1,125 @@
+{% extends "photo/base.html" %}
+{% load static %}
+
+{% block title %}Portafolio | PhotoAgency{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hero */
+    .hero {
+      height: 50vh;
+      background-image: url('https://images.unsplash.com/photo-1487412720507-e7ab37603c6f');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .hero h2 {
+      background-color: rgba(0,0,0,0.5);
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      font-size: 36px;
+    }
+
+    /* Filtros */
+    .filters {
+      text-align: center;
+      padding: 50px 20px 20px;
+    }
+    .filters h3 {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .filters button {
+      padding: 10px 20px;
+      margin: 0 5px;
+      border: none;
+      border-radius: 6px;
+      background-color: #2563eb;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .filters button.all {
+      background-color: #111;
+    }
+    .filters button:hover {
+      opacity: 0.8;
+    }
+
+    /* Galería */
+    .gallery {
+      max-width: 1200px;
+      margin: 30px auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 0 20px;
+    }
+    @media(min-width: 768px) {
+      .gallery {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: all 0.4s ease;
+      opacity: 1;
+      transform: scale(1);
+    }
+    .gallery img.hidden {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+    <h2>Nuestro Portafolio</h2>
+</section>
+
+<!-- Filtros -->
+<div class="filters">
+    <h3>Filtrar por categoría</h3>
+    <button onclick="filterPhotos('all')" class="all">Todo</button>
+    <button onclick="filterPhotos('urban')">Urbano</button>
+    <button onclick="filterPhotos('motos')">Motocicletas</button>
+    <button onclick="filterPhotos('retrato')">Retrato</button>
+</div>
+
+<!-- Galería -->
+<div id="gallery" class="gallery">
+    <img class="fade category-urban" src="https://images.unsplash.com/photo-1483729558449-99ef09a8c325" alt="Urban">
+    <img class="fade category-motos" src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e" alt="Motocicletas">
+    <img class="fade category-retrato" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330" alt="Retrato">
+    <img class="fade category-urban" src="https://images.unsplash.com/photo-1505826759031-8c5ae443c581" alt="Urban">
+    <img class="fade category-motos" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70" alt="Motocicletas">
+    <img class="fade category-retrato" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e" alt="Retrato">
+</div>
+
+<!-- Script filtros -->
+<script>
+    function filterPhotos(category) {
+      const photos = document.querySelectorAll("#gallery img");
+
+      photos.forEach(img => {
+        img.classList.add("hidden");
+        setTimeout(() => {
+          if(category === "all" || img.classList.contains(`category-${category}`)) {
+            img.classList.remove("hidden");
+          }
+        }, 300);
+      });
+    }
+</script>
+
+{% endblock %}

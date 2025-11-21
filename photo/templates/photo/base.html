@@ -1,0 +1,203 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}PhotoAgency{% endblock %}</title>
+
+  <!-- ICONO -->
+  <link rel="icon" href="{% static 'photo/img/icon.png' %}">
+
+  <!-- ESTILOS GENERALES -->
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f4f6;
+      color: #333;
+    }
+    a { text-decoration: none; }
+
+    /* NAVBAR */
+    header {
+      background-color: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 10;
+    }
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav h1 {
+      font-size: 24px;
+      font-weight: bold;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    nav ul li a {
+      color: #333;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 5px;
+      transition: .3s;
+    }
+    nav ul li a:hover, nav ul li a.active {
+      color: #2563eb;
+    }
+
+    /* BOTONES */
+    .btn-agendar {
+      background-color: #2563eb;
+      padding: 10px 18px;
+      border-radius: 8px;
+      color: white !important;
+      font-weight: bold;
+      font-size: 1rem;
+      transition: .3s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .btn-agendar:hover {
+      background-color: #1d4ed8;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    }
+
+    .btn-cerrar {
+      background-color: #dc3545;
+      padding: 8px 15px;
+      border-radius: 8px;
+      color: white !important;
+      font-weight: bold;
+      font-size: 0.95rem;
+      transition: .3s;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+    .btn-cerrar:hover {
+      background-color: #b02a37;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+    }
+
+    /* HERO */
+    .hero {
+      height: calc(100vh - 70px);
+      background-image: url("{% static 'photo/img/portada.jpg' %}");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      margin-top: 70px;
+    }
+    .overlay {
+      background-color: rgba(0,0,0,0.5);
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 0 20px;
+    }
+    .hero h2 {
+      color: white;
+      font-size: 40px;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+    .hero p {
+      color: #e5e7eb;
+      max-width: 600px;
+      margin-bottom: 20px;
+    }
+    .hero a.btn {
+      background-color: #2563eb;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .hero a.btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    /* MAIN */
+    main {
+      margin-top: 20px;
+      padding: 20px;
+      min-height: calc(100vh - 70px - 60px);
+    }
+
+    /* FOOTER */
+    footer {
+      background-color:#1f2937;
+      color:#9ca3af;
+      text-align:center;
+      padding:20px 0;
+      margin-top:50px;
+    }
+
+  </style>
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <!-- NAVBAR GLOBAL -->
+  <header>
+    <nav>
+      <h1>PhotoAgency</h1>
+
+      <ul>
+        <li><a href="{% url 'index' %}" class="{% block active_index %}{% endblock %}">Inicio</a></li>
+        <li><a href="{% url 'servicios' %}" class="{% block active_servicios %}{% endblock %}">Servicios</a></li>
+        <li><a href="{% url 'portafolio' %}" class="{% block active_portafolio %}{% endblock %}">Portafolio</a></li>
+        <li><a href="{% url 'equipo' %}" class="{% block active_equipo %}{% endblock %}">Equipo</a></li>
+        <li><a href="{% url 'contacto' %}" class="{% block active_contacto %}{% endblock %}">Contacto</a></li>
+
+        {% if user.is_authenticated %}
+          <li>
+            {% if user.is_superuser %}
+              <a class="btn-agendar" href="{% url 'panel_admin' %}">Administrar Sesiones</a>
+            {% else %}
+              <a class="btn-agendar" href="{% url 'panel_cliente' %}">Mis Sesiones</a>
+            {% endif %}
+          </li>
+          <li>
+            <a class="btn-cerrar" href="{% url 'logout' %}">Cerrar sesión</a>
+          </li>
+        {% else %}
+          <li>
+            <a class="btn-agendar" href="{% url 'login' %}">Agendar sesión</a>
+          </li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO QUE CAMBIA -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- FOOTER GLOBAL -->
+  <footer>
+    © 2025 PhotoAgency - Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>

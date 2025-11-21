@@ -1,0 +1,87 @@
+{% extends "photo/base.html" %}
+{% load static %}
+
+{% block content %}
+<div style="max-width: 650px; margin: 60px auto; font-family: Arial, sans-serif;">
+    <div style="background-color: #ffffff; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; padding: 30px;">
+
+        <h2 style="text-align:center; color:#1e40af; margin-bottom: 25px;">
+            Editar Sesión
+        </h2>
+
+        <!-- Mostrar errores globales -->
+        {% if form.non_field_errors %}
+            {% for error in form.non_field_errors %}
+                <p style="color:red; font-weight:bold; margin-bottom:15px;">⚠️ {{ error }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div style="margin-bottom: 20px;">
+                    {{ field.label_tag }}<br>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small style="color: #6b7280; display:block; margin-top:4px;">{{ field.help_text }}</small>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <p style="color:red; margin:4px 0 0; font-size:14px;">⚠️ {{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <div style="display:flex; gap:10px; margin-top: 20px;">
+                <button type="submit" style="
+                    flex:1;
+                    padding:12px;
+                    background-color:#2563eb;
+                    color:white;
+                    border:none;
+                    border-radius:8px;
+                    font-weight:bold;
+                    cursor:pointer;
+                    transition: all 0.3s;
+                ">Actualizar</button>
+
+                <a href="{% if request.user.is_superuser %}{% url 'panel_admin' %}{% else %}{% url 'panel_cliente' %}{% endif %}" 
+                   style="
+                    flex:1;
+                    padding:12px;
+                    text-align:center;
+                    background-color:#f3f4f6;
+                    color:#1e40af;
+                    border-radius:8px;
+                    text-decoration:none;
+                    font-weight:bold;
+                    transition: all 0.3s;
+                   ">Cancelar</a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<style>
+input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: all 0.3s;
+}
+input:focus, select:focus, textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 8px rgba(37, 99, 235, 0.3);
+    outline: none;
+}
+button:hover {
+    background-color: #1e40af;
+}
+a:hover {
+    background-color: #e0e7ff;
+}
+</style>
+{% endblock %}

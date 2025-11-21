@@ -1,0 +1,112 @@
+{% extends "photo/base.html" %}
+{% load static %}
+
+{% block title %}Equipo | PhotoAgency{% endblock %}
+
+{% block extra_css %}
+<style>
+  .hero {
+      height: 50vh;
+      background-image: url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+  }
+
+  .hero h2 {
+      background-color: rgba(0,0,0,0.5);
+      padding: 20px 30px;
+      color: white;
+      font-size: 36px;
+      border-radius: 10px;
+  }
+
+  .team-section {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+  }
+
+  @media(min-width: 768px) {
+      .team-section {
+          grid-template-columns: repeat(3, 1fr);
+      }
+  }
+
+  .team-card {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 20px;
+      transition: transform 0.4s;
+  }
+
+  .team-card:hover {
+      transform: scale(1.05);
+  }
+
+  .team-card img {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+  }
+
+  .team-card h3 {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 5px;
+  }
+
+  .team-card p.role {
+      color: #2563eb;
+      font-weight: 500;
+      margin-bottom: 10px;
+  }
+
+  .team-card p.desc {
+      color: #555;
+      font-size: 14px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+  <h2>Nuestro Equipo</h2>
+</section>
+
+<!-- Equipo -->
+<section class="team-section">
+  <div class="team-card">
+    <img src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe" alt="Jonathan Cortes">
+    <h3>Jonathan Cortes</h3>
+    <p class="role">Fotógrafo de Motocicletas</p>
+    <p class="desc">Especialista en rolling shots, fotos dinámicas y sesiones urbanas.</p>
+  </div>
+
+  <div class="team-card">
+    <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e" alt="María Sánchez">
+    <h3>María Sánchez</h3>
+    <p class="role">Editora y Colorista</p>
+    <p class="desc">Experta en edición avanzada, color cinematográfico y retoque profesional.</p>
+  </div>
+
+  <div class="team-card">
+    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2" alt="Diego López">
+    <h3>Diego López</h3>
+    <p class="role">Fotógrafo de Eventos</p>
+    <p class="desc">Captura bodas, XV años y conciertos con estilo documental.</p>
+  </div>
+</section>
+
+{% endblock %}

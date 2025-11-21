@@ -1,0 +1,56 @@
+{% extends "photo/base.html" %}
+{% block title %}Panel del Cliente{% endblock %}
+
+{% block content %}
+<section style="max-width: 1000px; margin: 50px auto; padding: 0 20px;">
+  <h2 style="text-align:center; margin-bottom: 30px;">Mis Sesiones</h2>
+
+  <a href="{% url 'crear_sesion' %}" style="
+      background-color: #2563eb; color:white;
+      padding: 10px 20px; border-radius:8px; font-weight:bold; display:inline-block;
+      margin-bottom: 20px;
+      text-decoration:none;
+  ">Nueva Sesión</a>
+
+  <table style="width:100%; border-collapse: collapse;">
+    <thead>
+      <tr style="background-color:#2563eb; color:white;">
+        <th style="padding:10px;">ID</th>
+        <th>Cliente</th>
+        <th>Correo</th>
+        <th>Teléfono</th>
+        <th>Tipo</th>
+        <th>Fecha</th>
+        <th>Hora</th>
+        <th>Notas</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in sesiones %}
+      <tr style="border-bottom:1px solid #ddd;">
+        <td style="padding:10px;">{{ s.id }}</td>
+        <td>{{ s.usuario.first_name }} {{ s.usuario.last_name }}</td>
+        <td>{{ s.usuario.email }}</td>
+        <td>{{ s.telefono }}</td>
+        <td>{{ s.tipo_sesion }}</td>
+        <td>{{ s.fecha }}</td>
+        <td>{{ s.hora }}</td>
+        <td>{{ s.notas|default:"—" }}</td>
+        <td>
+          <a href="{% url 'editar_sesion' s.id %}" style="background:#28a745; color:white; padding:5px 10px; border-radius:5px; text-decoration:none; font-size:0.9rem;">Editar</a>
+          <form action="{% url 'eliminar_sesion' s.id %}" method="post" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" onclick="return confirm('¿Eliminar esta sesión?')" style="background:#dc3545; color:white; border:none; padding:5px 10px; border-radius:5px; font-size:0.9rem; cursor:pointer;">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="9" style="text-align:center; color:#666; padding:10px;">No tienes sesiones registradas.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

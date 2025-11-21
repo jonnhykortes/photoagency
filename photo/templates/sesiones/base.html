@@ -1,0 +1,113 @@
+{% load static %}
+{% load widget_tweaks %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}PhotoAgency{% endblock %}</title>
+
+  <!-- ICONO -->
+  <link rel="icon" href="{% static 'photo/img/icon.png' %}">
+
+  <!-- ESTILOS GENERALES -->
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f4f6;
+      color: #333;
+    }
+    a { text-decoration: none; }
+
+    /* NAVBAR */
+    header {
+      background-color: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: fixed;
+      width: 100%;
+      z-index: 10;
+    }
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav h1 {
+      font-size: 24px;
+      font-weight: bold;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    nav ul li a {
+      color: #333;
+      font-weight: 500;
+      padding: 6px 10px;
+    }
+    nav ul li a:hover, nav ul li a.active {
+      color: #2563eb;
+    }
+
+    /* BOTÓN AGENDA */
+    .btn-agendar {
+      background-color: #2563eb;
+      padding: 8px 15px;
+      border-radius: 5px;
+      color: white !important;
+      font-weight: bold;
+      transition: .3s;
+    }
+    .btn-agendar:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <!-- NAVBAR GLOBAL -->
+  <header>
+    <nav>
+      <h1>PhotoAgency</h1>
+
+      <ul>
+        <li><a href="{% url 'index' %}" class="{% block active_index %}{% endblock %}">Inicio</a></li>
+        <li><a href="{% url 'servicios' %}" class="{% block active_servicios %}{% endblock %}">Servicios</a></li>
+        <li><a href="{% url 'portafolio' %}" class="{% block active_portafolio %}{% endblock %}">Portafolio</a></li>
+        <li><a href="{% url 'equipo' %}" class="{% block active_equipo %}{% endblock %}">Equipo</a></li>
+        <li><a href="{% url 'contacto' %}" class="{% block active_contacto %}{% endblock %}">Contacto</a></li>
+
+        <!-- BOTÓN AGENDA SESIÓN -->
+        <li>
+          {% if user.is_authenticated %}
+              <a class="btn-agendar" href="{% url 'crear_sesion' %}">Agendar sesión</a>
+          {% else %}
+              <a class="btn-agendar" href="{% url 'login' %}">Agendar sesión</a>
+          {% endif %}
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO QUE CAMBIA -->
+  <main style="padding-top: 100px;">
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <!-- FOOTER GLOBAL -->
+  <footer style="background-color:#1f2937; color:#9ca3af; text-align:center; padding:20px 0; margin-top:50px;">
+    © 2025 PhotoAgency - Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>

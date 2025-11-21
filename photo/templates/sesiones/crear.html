@@ -1,0 +1,86 @@
+{% extends "photo/base.html" %}
+{% load static %}
+
+{% block content %}
+<div style="max-width: 650px; margin: 60px auto; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    <div style="background-color: #ffffff; border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.15); overflow: hidden;">
+        
+        <!-- Header con gradiente -->
+        <div style="background: linear-gradient(90deg, #2563eb, #1e40af); padding: 25px; text-align: center;">
+            <h2 style="color: #ffffff; font-size: 28px; font-weight: 700; margin:0;">
+                {% if form.instance.pk %}Editar Sesión{% else %}Crear Sesión{% endif %}
+            </h2>
+        </div>
+        
+        <!-- Formulario -->
+        <div style="padding: 35px;">
+            <form method="POST">
+                {% csrf_token %}
+
+                <!-- Mostrar errores globales (como sobreposición de horarios) -->
+                {% if form.non_field_errors %}
+                    {% for error in form.non_field_errors %}
+                        <p style="color:red; font-weight:bold; margin-bottom:10px;">⚠️ {{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+
+                {% for field in form %}
+                    <div style="margin-bottom: 22px;">
+                        {{ field.label_tag }}<br>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <small style="color: #6b7280; display:block; margin-top:4px;">{{ field.help_text }}</small>
+                        {% endif %}
+                        {% for error in field.errors %}
+                            <p style="color:red; margin:4px 0 0; font-size:14px;">⚠️ {{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+                
+                <button type="submit" style="
+                    width:100%; 
+                    padding: 14px; 
+                    background-color:#2563eb; 
+                    color:white; 
+                    border:none; 
+                    border-radius:10px; 
+                    font-size:16px; 
+                    font-weight:bold; 
+                    cursor:pointer;
+                    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+                    transition: all 0.3s;">
+                    Guardar
+                </button>
+            </form>
+
+            <a href="{% if request.user.is_superuser %}{% url 'panel_admin' %}{% else %}{% url 'panel_cliente' %}{% endif %}" 
+               style="display:block; text-align:center; margin-top:25px; color:#2563eb; text-decoration:none; font-weight:500;">
+               Volver
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Estilos para inputs animados -->
+<style>
+input, select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    box-sizing: border-box;
+    transition: all 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.3);
+    outline: none;
+}
+
+button:hover {
+    background-color: #1e40af;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.5);
+}
+</style>
+{% endblock %}

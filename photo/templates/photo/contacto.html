@@ -1,0 +1,80 @@
+{% extends "photo/base.html" %}
+{% load static %}
+
+{% block title %}Contacto | PhotoAgency{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero" style="
+  height: 45vh;
+  background-image: url('https://images.unsplash.com/photo-1485182708500-e8f1f318ba72');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+">
+  <h2 style="
+    background-color: rgba(0,0,0,0.5);
+    padding: 20px 30px;
+    color: white;
+    font-size: 36px;
+    border-radius: 10px;">
+    Ponte en Contacto
+  </h2>
+</section>
+
+<!-- Formulario -->
+<section style="
+  max-width: 600px;
+  margin: 50px auto;
+  background-color: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+">
+  <h3 style="text-align:center; margin-bottom:20px; font-size:28px;">
+    Escríbenos
+  </h3>
+
+  <form id="contactForm">
+    <label><b>Nombre</b></label>
+    <input type="text" id="name" required style="width:100%;padding:10px;margin-bottom:15px;border:1px solid #ccc;border-radius:5px;">
+
+    <label><b>Correo</b></label>
+    <input type="email" id="email" required style="width:100%;padding:10px;margin-bottom:15px;border:1px solid #ccc;border-radius:5px;">
+
+    <label><b>Mensaje</b></label>
+    <textarea id="message" rows="5" required style="width:100%;padding:10px;margin-bottom:15px;border:1px solid #ccc;border-radius:5px;"></textarea>
+
+    <button type="submit" style="
+      width:100%;
+      padding:12px;
+      background-color:#2563eb;
+      color:white;
+      border:none;
+      font-size:16px;
+      font-weight:bold;
+      border-radius:8px;
+      cursor:pointer;
+    ">Enviar</button>
+  </form>
+
+  <p id="successMsg" style="color:green; text-align:center; font-weight:bold; margin-top:10px; display:none;">
+    ✓ Mensaje enviado exitosamente.
+  </p>
+</section>
+
+<script>
+  const form = document.getElementById('contactForm');
+  const successMsg = document.getElementById('successMsg');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    successMsg.style.display = 'block';
+    form.reset();
+  });
+</script>
+
+{% endblock %}
